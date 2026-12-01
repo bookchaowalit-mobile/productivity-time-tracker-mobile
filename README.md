@@ -47,10 +47,11 @@ What the product does today: [PRODUCT.md](PRODUCT.md).
 dotnet test tests/TimeTracker.Core.Tests                                    # core + unit tests
 dotnet build TimeTracker.csproj -c Release -p:MauiSharedCheck=true          # app XAML/C# check, no workload needed
 dotnet workload install maui-android && dotnet build TimeTracker.csproj -f net11.0-android   # Android app (needs Android SDK + JDK 21)
+dotnet workload install maui-ios && dotnet build TimeTracker.csproj -f net11.0-ios -p:TargetFrameworks=net11.0-ios -p:RuntimeIdentifier=iossimulator-arm64
 ```
 
 On Linux, the app uses the Android target. The iOS simulator build requires
-macOS with Xcode 27.2 or later and an iOS 27 simulator runtime.
+macOS with Xcode 27.2 selected and the iOS 27.2 simulator runtime.
 
 `global.json` pins SDK `11.0.100` and workload set `11.0.100.1`. Android builds
 require JDK 21 and the Android 37 SDK. The app supports Android 7.0 (API 24) and
@@ -63,7 +64,7 @@ iOS 15 or later.
 1. `core` — `dotnet test tests/TimeTracker.Core.Tests -c Release`
 2. `app-shared` — `dotnet build TimeTracker.csproj -c Release -p:MauiSharedCheck=true` (XamlC, no workload)
 3. `android` — `dotnet workload install maui-android` + `dotnet build -f net11.0-android`
-4. `ios` — build and launch on an iOS 27 simulator
+4. `ios` — build and launch on an iOS 27.2 simulator
 5. `security` — shared Gitleaks, Semgrep, OSV-Scanner and Trivy checks
 
 ## Related

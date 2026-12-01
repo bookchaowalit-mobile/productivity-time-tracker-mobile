@@ -6,7 +6,7 @@ Part of [Chaowalit Greepoke](https://bookchaowalit.com)'s 101 Portfolio Projects
 
 ## Canonical .NET MAUI template
 
-This repo **is the canonical .NET MAUI 8 template** of `bookchaowalit-mobile`.
+This repo **is the canonical .NET MAUI 11 template** of `bookchaowalit-mobile`.
 These repos are name-substituted copies of its layout, build setup and CI
 (consolidation or archiving pending owner decision D5 / BD-033):
 
@@ -17,16 +17,15 @@ What the product does today: [PRODUCT.md](PRODUCT.md).
 
 ## Status
 
-- `src/TimeTracker.Core` — plain `net8.0` class library with the app's domain
+- `src/TimeTracker.Core` — plain `net11.0` class library with the app's domain
   logic, covered by xUnit tests in `tests/TimeTracker.Core.Tests` (36 tests, 3 files).
-- `TimeTracker.csproj` + XAML at the repo root — the .NET MAUI 8 app in the standard
+- `TimeTracker.csproj` + XAML at the repo root — the .NET MAUI 11 app in the standard
   `dotnet new maui` layout (`App.xaml`, `AppShell.xaml`, `MauiProgram.cs`,
   `Platforms/Android`, `Platforms/iOS`, `Resources/`). Two tabs: **Timer** (start/switch/stop, live elapsed time, entry list) and **Reports** (totals per project with billable amount at an hourly rate, 15-minute increments).
   State is in memory for now (see [docs/UPGRADE-PLAN.md](docs/UPGRADE-PLAN.md)).
 - Verified locally without the MAUI workload: the shared XAML/C# compiles
-  against `Microsoft.Maui.Controls` 8 with XamlC (`-p:MauiSharedCheck=true`,
-  which builds a plain `net8.0` target and skips `Platforms/`). The Android/iOS
-  heads are built by CI (`android` job) only; they have not been built locally.
+  against `Microsoft.Maui.Controls` 11 with XamlC (`-p:MauiSharedCheck=true`,
+  which builds a plain `net11.0` target and skips `Platforms/`). The Android and iOS heads have separate CI jobs.
 
 ## Core features (`TimeTracker.Core`)
 
@@ -38,34 +37,34 @@ What the product does today: [PRODUCT.md](PRODUCT.md).
 
 ## Tech Stack
 
-- **Core:** C# / .NET 8 class library (nullable enabled, warnings as errors)
+- **Core:** C# / .NET 11 class library (nullable enabled, warnings as errors)
 - **Tests:** xUnit
-- **App:** .NET MAUI 8 — Android, iOS
+- **App:** .NET MAUI 11 — Android, iOS
 
 ## Getting Started
 
 ```bash
 dotnet test tests/TimeTracker.Core.Tests                                    # core + unit tests
 dotnet build TimeTracker.csproj -c Release -p:MauiSharedCheck=true          # app XAML/C# check, no workload needed
-dotnet workload install maui-android && dotnet build TimeTracker.csproj -f net8.0-android   # Android app (needs Android SDK + JDK 17)
+dotnet workload install maui-android && dotnet build TimeTracker.csproj -f net11.0-android   # Android app (needs Android SDK + JDK 21)
 ```
 
-On Linux only the Android target is enabled; macOS/Windows also get `net8.0-ios`.
+On Linux, the app uses the Android target. The iOS simulator build requires
+macOS with Xcode 27.2 or later and an iOS 27 simulator runtime.
 
-The .NET SDK is pinned to the 8.0.4xx feature band by `global.json`. Without the
-pin a newer SDK (10.x on GitHub runners) rejects the `net8.0-android` workload as
-end of support (`NETSDK1202`), which is why every CI run failed from 2026-10-01
-until the pin. MAUI 8 itself is past Microsoft's support window (May 2025);
-upgrading to a supported MAUI version is an open owner decision.
+`global.json` pins SDK `11.0.100` and workload set `11.0.100.1`. Android builds
+require JDK 21 and the Android 37 SDK. The app supports Android 7.0 (API 24) and
+iOS 15 or later.
 
 ## CI
 
-`.github/workflows/build.yml`, fail-closed, on GitHub-hosted Ubuntu 24.04:
+`.github/workflows/build.yml` uses GitHub-hosted Ubuntu and the Xcode 27 image:
 
 1. `core` — `dotnet test tests/TimeTracker.Core.Tests -c Release`
 2. `app-shared` — `dotnet build TimeTracker.csproj -c Release -p:MauiSharedCheck=true` (XamlC, no workload)
-3. `android` — `dotnet workload install maui-android` + `dotnet build -f net8.0-android`
-4. `security` — shared `security.yml` (gitleaks, Semgrep, OSV-Scanner, Trivy) from `platform-ci-workflows` v1.1.1
+3. `android` — `dotnet workload install maui-android` + `dotnet build -f net11.0-android`
+4. `ios` — build and launch on an iOS 27 simulator
+5. `security` — shared Gitleaks, Semgrep, OSV-Scanner and Trivy checks
 
 ## Related
 

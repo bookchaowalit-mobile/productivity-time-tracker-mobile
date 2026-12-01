@@ -2,18 +2,19 @@
 
 ## Current state
 
-Score: 6/10 (was 4/10) — app now has the full MAUI layout and its shared XAML/C#
-compiles (XamlC) against the core; platform heads are CI-built only, no persistence yet.
+Score: 6/10 (was 4/10). The MAUI 11 migration includes shared XAML/C# compilation,
+an Android Debug build, and an iOS simulator build and launch gate. App data is
+still held in memory.
 
 ## Backlog
 
 - P0 (done 2026-10-22): `android` CI job is green after pinning the .NET 8 SDK in
   `global.json` (it failed with NETSDK1202 under the runner's default .NET 10 SDK).
-- P1 (owner decision): move off MAUI 8, which is past its support window.
+- P1 (owner decision): review the MAUI 11 rollout, including the Android API 24 and iOS 15 floors.
 - P1: Persist entries (SQLite via `sqlite-net-pcl`) behind an interface in core;
   today entries live only for the app session.
 - P1: Weekly report view and CSV export; manual entry form using `Reports.AddManual`.
-- P2: Build `net8.0-ios` on a macOS runner.
+- P2: Verify timer controls, the elapsed-time display, and Reports on Android and iOS devices before release.
 - P2: Add a solution file or `Directory.Build.props` to share analyzer settings
   between core and app.
 

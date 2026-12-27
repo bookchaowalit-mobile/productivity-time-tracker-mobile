@@ -53,7 +53,7 @@ dotnet workload install maui-ios && dotnet build TimeTracker.csproj -p:MauiIosSi
 On Linux, the app uses the Android target. The iOS simulator build requires
 macOS with Xcode 27.2 selected and the iOS 27.2 simulator runtime.
 
-`global.json` pins SDK `11.0.100` and workload set `11.0.100.1`. Android builds
+`global.json` pins SDK `11.0.100` and workload set `11.0.101.1`. Android builds
 require JDK 21 and the Android 37 SDK. The app supports Android 7.0 (API 24) and
 iOS 15 or later.
 

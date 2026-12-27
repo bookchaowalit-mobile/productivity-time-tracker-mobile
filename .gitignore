@@ -3,3 +3,8 @@ obj/
 *.user
 .vs/
 TestResults/
+
+# environment files
+.env
+.env.*
+!.env.example

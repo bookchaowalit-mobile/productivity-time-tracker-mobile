@@ -10,7 +10,17 @@ What this repository is and how it is laid out: [README.md](README.md).
 ## Commands
 
 <!-- commands: platform-ci-workflows scripts/repo_standard.py -->
-There is nothing to build: CI (`.github/workflows/`) runs the checks.
+The repository's own CI jobs run:
+
+```bash
+dotnet test tests/TimeTracker.Core.Tests --configuration Release
+dotnet build TimeTracker.csproj --configuration Release -p:MauiSharedCheck=true
+dotnet workload install maui-android
+dotnet build TimeTracker.csproj -f net11.0-android --configuration Debug
+xcodebuild -showsdks
+dotnet workload install maui-ios
+dotnet build TimeTracker.csproj --configuration Debug -p:MauiIosSimulatorCheck=true
+```
 
 The file layout, script names and formatters follow the shared
 [repository standard](https://github.com/bookchaowalit/platform-ci-workflows/blob/main/standard/README.md).

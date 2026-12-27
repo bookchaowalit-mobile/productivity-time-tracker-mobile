@@ -3,8 +3,5 @@
     "version": "11.0.100",
     "rollForward": "disable",
     "allowPrerelease": false
-  },
-  "workload": {
-    "version": "11.0.100.1"
   }
 }

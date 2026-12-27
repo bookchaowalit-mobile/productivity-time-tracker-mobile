@@ -15,10 +15,10 @@ The repository's own CI jobs run:
 ```bash
 dotnet test tests/TimeTracker.Core.Tests --configuration Release
 dotnet build TimeTracker.csproj --configuration Release -p:MauiSharedCheck=true
-dotnet workload install maui-android
+dotnet workload install maui-android --version 11.0.101.1
 dotnet build TimeTracker.csproj -f net11.0-android --configuration Debug
 xcodebuild -showsdks
-dotnet workload install maui-ios
+dotnet workload install maui-ios --version 11.0.101.1
 dotnet build TimeTracker.csproj --configuration Debug -p:MauiIosSimulatorCheck=true
 ```
 

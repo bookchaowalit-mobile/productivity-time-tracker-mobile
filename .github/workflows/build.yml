@@ -59,7 +59,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: dotnet workload install maui-android
+      - run: dotnet workload install maui-android --version 11.0.101.1
       - run: dotnet build TimeTracker.csproj -f net11.0-android --configuration Debug
       - name: Verify Android package identity and minimum SDK
         env:
@@ -88,7 +88,7 @@ jobs:
         run: |
           xcodebuild -version
           xcodebuild -showsdks
-      - run: dotnet workload install maui-ios
+      - run: dotnet workload install maui-ios --version 11.0.101.1
       - run: dotnet build TimeTracker.csproj --configuration Debug -p:MauiIosSimulatorCheck=true
       - name: Launch on an iOS 27.2 simulator
         shell: bash
